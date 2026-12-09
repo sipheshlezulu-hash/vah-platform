@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS vah_site_ai_guides (day TEXT NOT NULL, topic TEXT NOT NULL, answer TEXT, PRIMARY KEY(day,topic));
