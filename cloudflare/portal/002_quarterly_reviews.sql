@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS creator_quarterly_reviews(project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,review_month INTEGER NOT NULL CHECK(review_month IN(3,6,9,12)),reflection TEXT NOT NULL,updated INTEGER NOT NULL,PRIMARY KEY(project_id,review_month));
