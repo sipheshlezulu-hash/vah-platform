@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS creators (id TEXT PRIMARY KEY, label TEXT NOT NULL, key_hash TEXT NOT NULL UNIQUE, key_expires INTEGER NOT NULL, enabled INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, creator_id TEXT NOT NULL REFERENCES creators(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_creator ON sessions(creator_id);
+CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, creator_id TEXT NOT NULL REFERENCES creators(id) ON DELETE CASCADE, title TEXT NOT NULL, goal TEXT NOT NULL, stage INTEGER NOT NULL DEFAULT 0 CHECK(stage BETWEEN 0 AND 4), created INTEGER NOT NULL, updated INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS projects_creator ON projects(creator_id,updated);
+CREATE TABLE IF NOT EXISTS progress_notes (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, note TEXT NOT NULL, created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS notes_project ON progress_notes(project_id,created);
