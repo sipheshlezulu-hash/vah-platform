@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS vah_market_products (sku TEXT PRIMARY KEY,title TEXT NOT NULL,category TEXT NOT NULL,description TEXT NOT NULL,price_cents INTEGER NOT NULL CHECK(price_cents>=0),seller TEXT NOT NULL,published INTEGER NOT NULL DEFAULT 0 CHECK(published IN(0,1)),status TEXT NOT NULL DEFAULT 'enquiry' CHECK(status IN('enquiry','unavailable')),sort_order INTEGER NOT NULL DEFAULT 0);
+INSERT OR IGNORE INTO vah_market_products(sku,title,category,description,price_cents,seller,published,status,sort_order) VALUES
+('workbook','Creator OS Workbook','Learning','A proposed creator planning resource. Ask the team to confirm format and contents.',34900,'VAH Afrika',1,'enquiry',1),
+('masterclass','Craft & Pricing Masterclass','Learning','A proposed learning experience focused on craft and pricing. Confirm schedule and delivery with the team.',89900,'VAH Afrika',1,'enquiry',2),
+('studio-kit','Studio Collaboration Kit','Creative tools','A proposed resource for creative collaboration. Confirm contents and availability with the team.',54900,'VAH Afrika',1,'enquiry',3);
