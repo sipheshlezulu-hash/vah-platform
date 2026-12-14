@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS seller_listing_drafts(id TEXT PRIMARY KEY,creator_id TEXT NOT NULL REFERENCES creators(id) ON DELETE CASCADE,title TEXT NOT NULL,category TEXT NOT NULL,description TEXT NOT NULL,price_cents INTEGER NOT NULL CHECK(price_cents BETWEEN 100 AND 100000000),state TEXT NOT NULL DEFAULT 'draft' CHECK(state IN('draft','submitted','withdrawn')),created INTEGER NOT NULL,updated INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS seller_drafts_owner ON seller_listing_drafts(creator_id,updated);

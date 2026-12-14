@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS vah_market_quote_requests(id TEXT PRIMARY KEY,items_json TEXT NOT NULL,subtotal_cents INTEGER NOT NULL CHECK(subtotal_cents>=0),created INTEGER NOT NULL,expires INTEGER NOT NULL,state TEXT NOT NULL DEFAULT 'pending-review' CHECK(state IN('pending-review','closed')));
+CREATE INDEX IF NOT EXISTS vah_market_quotes_created ON vah_market_quote_requests(created);
