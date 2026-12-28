@@ -1,4 +1,4 @@
-const ORIGIN='https://vah-afrika-unified.sipheshle-zulu.workers.dev';
+const ORIGIN='https://vahafrika.co.za';
 const UPDATED='2026-12-15';
 const GUIDE_UPDATED='2026-12-17';
 const guides=[{"slug":"funding-for-creatives","title":"Where can South African creatives find funding?","description":"A practical starting guide to arts funding, film funding and business partnerships, with official sources and an application checklist.","intro":"Start by identifying the kind of work you want to finance. A dance production, a film and a creative business may need different funding routes. Do not treat a past announcement as a currently open call.","steps":[["Choose the appropriate provider","The National Arts Council supports arts and culture; Business and Arts South Africa focuses on arts–business partnerships; the National Film and Video Foundation supports film and video development. Each programme has its own rules."],["Prepare a project brief","Write a one-page summary covering your objective, audience, activities, timeframe, expected outputs and who will deliver the work."],["Make a realistic budget","Separate labour, materials, equipment, travel, marketing and contingency. Identify other confirmed income and the amount you are requesting. Do not invent sponsorships."],["Confirm the current call","Check the official opening and closing dates, eligibility, required documents and submission channel. Save a copy of your submission and the published rules."],["Follow up responsibly","Use the funder's stated turnaround times. Keep developing a small version of your project while awaiting an outcome."]],"sources":[["NAC funding overview","https://www.nac.org.za/funding-news/funding-overview/"],["NAC funding news","https://www.nac.org.za/funding-news/"],["BASA grants","https://basa.co.za/grants/"],["NFVF information","https://www.nfvf.co.za/faqs-about-the-nfvf/"]],"action":"Explore the VAH opportunity directory","href":"/#opportunity-directory","note":"No grant is guaranteed. This guide does not assert that any particular funding window is open."},{"slug":"creator-project-plan","title":"How to turn a creative idea into a project plan","description":"A simple project framework for emerging artists, designers and entrepreneurs who want to move from ideas to completed work.","intro":"A useful plan turns a broad creative ambition into a deliverable that can be tested, reviewed and improved. Start with a project you can complete with the resources you have.","steps":[["Define a measurable outcome","For example, aim to finish a five-piece design collection or a three-minute film, instead of simply aiming to become a successful artist."],["Identify the intended audience","Describe who the work is for, how they might use it and where you can reach them. Speak to a few potential viewers or customers before spending heavily."],["Plan four milestones","Define the idea; create a first deliverable; gather feedback and refine it; then prepare the final work for market or presentation."],["Keep an evidence file","Save dated progress notes, approved photographs of work, costs, permissions and feedback. Keep private client and personal details out of public portfolios."],["Review and revise","Record what worked, what did not and the next task. Review at regular intervals rather than waiting until the project is finished."]],"sources":[],"action":"Learn about the Homecoming pilot","href":"/knowledge/homecoming","note":"Homecoming is a proposed pilot, not a guarantee of placement or funding. The creator workspace is invite-only."},{"slug":"sell-creative-products","title":"How to prepare African creative products for sale","description":"A practical checklist for makers preparing product listings, pricing, photography, fulfilment and customer communication.","intro":"Before promoting a product, make sure you can describe it accurately, price it sustainably and deliver it as promised. A marketplace listing is only useful when the product and commercial terms are clear.","steps":[["Document the item","Record its dimensions, materials, variations, condition, production time and any care instructions. Use photographs you own or are authorised to publish."],["Calculate a sustainable price","Add material costs, labour, packaging and allocated overhead. Account for marketplace fees and applicable taxes when calculating your margin. Confirm delivery costs before quoting."],["Confirm availability","Separate ready-to-ship stock from made-to-order items. State realistic lead times and avoid accepting payments for stock you cannot fulfil."],["Prepare customer terms","Explain delivery, cancellation, return and refund procedures before taking orders. Comply with applicable consumer protection rules."],["Test your listing","Ask a few people to review the description and photographs. Revise confusing details before launching advertising."]],"sources":[],"action":"Explore VAH Afrika Market","href":"/marketplace","note":"VAH Afrika Market currently supports enquiries only. Seller listings require manual review; online checkout and payouts are not active."},{"slug":"creative-partnerships","title":"How to approach sponsors and creative partners","description":"A structured approach to presenting a credible partnership proposal, budget and measurable outcomes.","intro":"A partnership proposal should explain what both sides contribute and how success will be measured. A clear, modest project is often easier to evaluate than an ambitious promise with no delivery plan.","steps":[["Identify alignment","Research the prospective partner's public priorities and match a specific project to those priorities. Do not send the same unsolicited message repeatedly."],["Write the offer","Explain your project, the audience, the contribution requested and what the partner would receive in return."],["Show readiness","Include relevant work samples, a realistic budget, milestones and a named contact. Only use endorsements and past results you can substantiate."],["Agree on responsibilities","Discuss costs, permissions, intellectual property, deliverables, approval procedures and reporting. Put agreed terms in writing before representing anyone as a partner."],["Report meaningful results","Track actual outputs, attendance, customer enquiries or other agreed measures. Separate estimates from observed results."]],"sources":[["Business and Arts South Africa grants","https://basa.co.za/grants/"]],"action":"Discuss a VAH Afrika partnership","href":"/knowledge/partnerships","note":"These are general planning resources. No existing sponsorship or funding relationship is implied."}];
@@ -22,4 +22,78 @@ function guidePage(path,head){const g=guides.find(x=>path==='/guides/'+x.slug),t
 const guideCss='.guide-main article[itemtype]{max-width:780px;margin-inline:auto}.guide-main article ol{padding-left:1.4rem}.guide-main article li{margin:1.2rem 0}.guide-main article li h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:.6rem 0}.guide-main article p{line-height:1.75}.guide-main .card h3 a{text-decoration:underline;text-underline-offset:4px}.guide-main nav{flex-wrap:wrap}';
 function rss(head){return send('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>VAH Afrika Creator Guides</title><link>'+ORIGIN+'/guides</link><description>Practical guides for African creators.</description>'+guides.map(g=>'<item><title>'+esc(g.title)+'</title><link>'+ORIGIN+'/guides/'+g.slug+'</link><guid isPermaLink="true">'+ORIGIN+'/guides/'+g.slug+'</guid><description>'+esc(g.description)+'</description><pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate></item>').join('')+'</channel></rss>','application/rss+xml; charset=utf-8',200,head)}
 
-export function discoveryFetch(request){const p=new URL(request.url).pathname;const head=request.method==='HEAD';if(request.method!=='GET'&&!head)return null;if(p==='/guides/feed.xml')return rss(head);if(p==='/guides.css')return send(guideCss,'text/css; charset=utf-8',200,head);if(p==='/guides'||guides.some(x=>p==='/guides/'+x.slug))return guidePage(p,head);if(paths.includes(p))return page(p,head);if(p==='/robots.txt')return send(robots,'text/plain; charset=utf-8',200,head);if(p==='/sitemap.xml')return send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(x=>'<url><loc>'+ORIGIN+x+'</loc><lastmod>'+(x.startsWith('/guides')?GUIDE_UPDATED:x==='/knowledge'?GUIDE_UPDATED:UPDATED)+'</lastmod></url>').join('')+'</urlset>','application/xml; charset=utf-8',200,head);if(p==='/public-facts.json')return send(JSON.stringify({...profile,guides:guides.map(g=>({title:g.title,description:g.description,url:ORIGIN+'/guides/'+g.slug,updated:GUIDE_UPDATED}))},null,2),'application/json; charset=utf-8',200,head);if(p==='/llms.txt')return send('# VAH Afrika\n\n> '+profile.description+'\n\nPublic information updated '+UPDATED+'. Platform features are in staged development. Read current status before referring visitors.\n\n## Public information\n\n'+profile.sections.map(x=>'- ['+x.title+']('+ORIGIN+'/knowledge/'+x.slug+'): '+x.description+' Status: '+x.status).join('\n')+'\n\n## Practical creator guides\n\n'+guides.map(g=>'- ['+g.title+']('+ORIGIN+'/guides/'+g.slug+'): '+g.description).join('\n')+'\n\n## References\n\n- [Public knowledge hub]('+ORIGIN+'/knowledge)\n- [Public facts JSON]('+ORIGIN+'/public-facts.json)\n- [Official website]('+profile.website+')\n','text/plain; charset=utf-8',200,head);return null}
+const apiCatalog = origin => ({
+  linkset: [
+    {
+      anchor: origin + '/api',
+      'service-desc': [{ href: origin + '/openapi.json', type: 'application/vnd.oai.openapi+json;version=3.1' }],
+      'service-doc': [{ href: origin + '/knowledge', type: 'text/html' }],
+      status: [{ href: origin + '/api/health', type: 'application/json' }]
+    },
+    {
+      anchor: origin + '/api/marketplace/catalogue',
+      'service-desc': [{ href: origin + '/openapi.json', type: 'application/vnd.oai.openapi+json;version=3.1' }],
+      'service-doc': [{ href: origin + '/knowledge', type: 'text/html' }],
+      status: [{ href: origin + '/api/health', type: 'application/json' }]
+    }
+  ]
+});
+
+const openapiSpec = origin => ({
+  openapi: '3.1.0',
+  info: {
+    title: 'VAH Afrika API',
+    version: '5.2',
+    summary: 'Public endpoints for the VAH Afrika creator platform.',
+    description: 'Read-only discovery endpoints plus the Lesedi assistant and the marketplace catalogue.',
+    contact: { name: 'VAH Afrika', email: 'mkhulu@vahafrika.co.za', url: origin + '/knowledge' }
+  },
+  servers: [{ url: origin }],
+  paths: {
+    '/api/health': {
+      get: {
+        operationId: 'getHealth',
+        summary: 'Service health and capability status',
+        responses: { '200': { description: 'Current service status', content: { 'application/json': { schema: { type: 'object' } } } } }
+      }
+    },
+    '/api/opportunities': {
+      get: {
+        operationId: 'listOpportunities',
+        summary: 'List published opportunity records',
+        responses: { '200': { description: 'Opportunity records', content: { 'application/json': { schema: { type: 'object' } } } } }
+      }
+    },
+    '/api/marketplace/catalogue': {
+      get: {
+        operationId: 'getMarketplaceCatalogue',
+        summary: 'Marketplace catalogue',
+        responses: { '200': { description: 'Catalogue payload', content: { 'application/json': { schema: { type: 'object' } } } } }
+      }
+    },
+    '/api/lesedi': {
+      post: {
+        operationId: 'askLesedi',
+        summary: 'Ask the Lesedi assistant',
+        responses: {
+          '200': { description: 'Assistant answer', content: { 'application/json': { schema: { type: 'object' } } } },
+          '429': { description: 'Rate limit exceeded' }
+        }
+      }
+    },
+    '/api/chat': {
+      post: {
+        operationId: 'siteChat',
+        summary: 'Site chat',
+        responses: {
+          '200': { description: 'Chat response', content: { 'application/json': { schema: { type: 'object' } } } },
+          '429': { description: 'Rate limit exceeded' }
+        }
+      }
+    }
+  }
+});
+
+export function discoveryFetch(request){const p=new URL(request.url).pathname;const head=request.method==='HEAD';if(request.method!=='GET'&&!head)return null;if(p==='/.well-known/api-catalog')return send(JSON.stringify(apiCatalog(new URL(request.url).origin),null,2),'application/linkset+json',200,head);if(p==='/openapi.json')return send(JSON.stringify(openapiSpec(new URL(request.url).origin),null,2),'application/vnd.oai.openapi+json;version=3.1',200,head);
+// TODO: /.well-known/oauth-protected-resource pending a real OAuth/OIDC issuer URL. Do not publish fabricated authorization_servers.
+if(p==='/guides/feed.xml')return rss(head);if(p==='/guides.css')return send(guideCss,'text/css; charset=utf-8',200,head);if(p==='/guides'||guides.some(x=>p==='/guides/'+x.slug))return guidePage(p,head);if(paths.includes(p))return page(p,head);if(p==='/robots.txt')return send(robots,'text/plain; charset=utf-8',200,head);if(p==='/sitemap.xml')return send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(x=>'<url><loc>'+ORIGIN+x+'</loc><lastmod>'+(x.startsWith('/guides')?GUIDE_UPDATED:x==='/knowledge'?GUIDE_UPDATED:UPDATED)+'</lastmod></url>').join('')+'</urlset>','application/xml; charset=utf-8',200,head);if(p==='/public-facts.json')return send(JSON.stringify({...profile,guides:guides.map(g=>({title:g.title,description:g.description,url:ORIGIN+'/guides/'+g.slug,updated:GUIDE_UPDATED}))},null,2),'application/json; charset=utf-8',200,head);if(p==='/llms.txt')return send('# VAH Afrika\n\n> '+profile.description+'\n\nPublic information updated '+UPDATED+'. Platform features are in staged development. Read current status before referring visitors.\n\n## Public information\n\n'+profile.sections.map(x=>'- ['+x.title+']('+ORIGIN+'/knowledge/'+x.slug+'): '+x.description+' Status: '+x.status).join('\n')+'\n\n## Practical creator guides\n\n'+guides.map(g=>'- ['+g.title+']('+ORIGIN+'/guides/'+g.slug+'): '+g.description).join('\n')+'\n\n## References\n\n- [Public knowledge hub]('+ORIGIN+'/knowledge)\n- [Public facts JSON]('+ORIGIN+'/public-facts.json)\n- [Official website]('+profile.website+')\n','text/plain; charset=utf-8',200,head);return null}
