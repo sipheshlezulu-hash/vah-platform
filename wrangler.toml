@@ -1,0 +1,21 @@
+name = "vah-afrika-unified"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vahhub"
+database_id = "bb58a03d-12f7-4cec-ac35-784c4392a1d6"
+
+[[ratelimits]]
+name = "CHAT_RATE"
+namespace_id = "4104"
+simple = { limit = 6, period = 60 }
+
+[[ratelimits]]
+name = "MARKET_RATE"
+namespace_id = "4106"
+simple = { limit = 4, period = 60 }
